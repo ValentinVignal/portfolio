@@ -23,7 +23,10 @@ export const enum SkillId {
 	Rust = 'rust',
 	Android = 'android',
 	Kotlin = 'kotlin',
-	JetpackCompose = 'jetpack-compose'
+	JetpackCompose = 'jetpack-compose',
+	Claude = 'claude',
+	Copilot = 'copilot',
+	Melos = 'melos'
 }
 
 export type Skill = {
@@ -61,7 +64,10 @@ export const skills: Skill[] = [
 	{ id: SkillId.Android, name: 'Android', url: 'https://developer.android.com/' },
 	{ id: SkillId.GithubActions, name: 'Github actions', url: 'https://github.com/features/actions' },
 	{ id: SkillId.VSCode, name: 'VSCode', url: 'https://code.visualstudio.com/' },
-	{ id: SkillId.Python, name: 'Python', url: 'https://www.python.org/' }
+	{ id: SkillId.Python, name: 'Python', url: 'https://www.python.org/' },
+	{ id: SkillId.Claude, name: 'Claude', url: 'https://claude.ai/' },
+	{ id: SkillId.Copilot, name: 'Copilot', url: 'https://copilot.com/' },
+	{ id: SkillId.Melos, name: 'Melos', url: 'https://melos.invertase.dev/' }
 ];
 
 export const skillFromId = (ids: SkillId[]): Skill[] => {

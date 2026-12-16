@@ -29,8 +29,12 @@ const artaSkills = [
 	SkillId.Dart,
 	SkillId.Riverpod,
 	SkillId.GoRouter,
+	SkillId.TypeScript,
 	SkillId.Firebase,
 	SkillId.VSCode,
+	SkillId.Claude,
+	SkillId.Melos,
+	SkillId.Freezed
 ];
 
 const prudential: Company = {
@@ -50,7 +54,10 @@ const prudentialSkills = [
 	SkillId.Freezed,
 	SkillId.Firebase,
 	SkillId.GithubActions,
-	SkillId.VSCode
+	SkillId.VSCode,
+	SkillId.Claude,
+	SkillId.Copilot,
+	SkillId.Melos
 ];
 
 const novade: Company = {
@@ -76,7 +83,9 @@ const novadeSkills = [
 	SkillId.Freezed,
 	SkillId.SQLite,
 	SkillId.GithubActions,
-	SkillId.VSCode
+	SkillId.VSCode,
+	SkillId.Copilot,
+	SkillId.Melos
 ];
 
 const novadeDescription =
@@ -91,7 +100,7 @@ const workExperiences: WorkExperience[] = [
 		description: 'Software engineer',
 		country: 'Singapore',
 		skills: artaSkills,
-		start: new Date(2026, 10, 23),
+		start: new Date(2026, 10, 23)
 	},
 
 	{
