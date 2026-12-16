@@ -74,6 +74,8 @@ export const skillFromId = (ids: SkillId[]): Skill[] => {
 	return ids.map((id) => skills.find((skill) => skill.id === id)!);
 };
 
-export const getSelectedSkills = (url: URL): SkillId[] => {
+export const getSelectedSkills = (url: {
+	searchParams: Pick<URLSearchParams, 'getAll'>;
+}): SkillId[] => {
 	return url.searchParams.getAll('skill') as SkillId[];
 };

@@ -1,28 +1,19 @@
 import { render, screen } from '@testing-library/svelte';
-import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
-vi.mock('$env/static/public', () => {
+import { afterEach, describe, expect, it, vi } from 'vitest';
+vi.mock('$app/env/public', () => {
 	return {
-		PUBLIC_NO_PROFILE_PICTURE: 'true'
+		PUBLIC_NO_PROFILE_PICTURE: 'false'
 	};
 });
+vi.mock('$app/state', () => ({
+	page: {
+		url: new URL('https://example.com'),
+		route: { id: '/' }
+	}
+}));
 import Drawer from './Drawer.svelte';
 
 describe('LogoTitle', async () => {
-	beforeAll(() => {
-		vi.mock('$app/state', async () => {
-			return {
-				page: {
-					url: new URL('https://example.com')
-				}
-			};
-		});
-		vi.mock('$app/path', async () => {
-			return {
-				base: 'base'
-			};
-		});
-	});
-
 	afterEach(() => {
 		vi.clearAllMocks();
 		vi.resetModules();

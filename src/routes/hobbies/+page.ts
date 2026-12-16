@@ -1,4 +1,6 @@
-type Music = {
+import type { PageLoad } from './$types';
+
+export type Music = {
 	name: string;
 	logo: string;
 	youtube: string;
@@ -26,4 +28,4 @@ const music: Music[] = [
 	}
 ];
 
-export const load = () => ({ music });
+export const load: PageLoad = () => ({ music });

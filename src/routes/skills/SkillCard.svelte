@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { building } from '$app/environment';
+	import { building } from '$app/env';
 	import { page } from '$app/state';
 	import type { Skill } from '$lib/data/skills';
 	import { GTagEvent, gtagEvent } from '$lib/services/gtag';
@@ -9,7 +9,7 @@
 	import { onMount } from 'svelte';
 	import { slide } from 'svelte/transition';
 
-	const { skill, selected } = $props<{ skill: Skill; selected: boolean }>();
+	const { skill, selected }: { skill: Skill; selected: boolean } = $props();
 
 	let visible = $state(false);
 

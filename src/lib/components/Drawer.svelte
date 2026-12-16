@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { base } from '$app/paths';
+	import { resolve } from '$app/paths';
 	import ProfilePicture from '$lib/assets/images/profile-picture.jpeg?enhanced';
 	import ThemeSwitcher from '$lib/components/ThemeSwitcher.svelte';
 	import { hideProfilePicture } from '$lib/services/env';
@@ -27,7 +27,7 @@
 		<aside>
 			<div class="drawer-side-content bg-base-200">
 				<a
-					href="{base}/"
+					href={resolve('/')}
 					class="profile-picture aria-hidden={hideProfilePicture ? true : false}"
 					aria-label="Profile"
 					class:hidden={hideProfilePicture}

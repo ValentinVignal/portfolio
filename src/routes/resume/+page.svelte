@@ -1,6 +1,6 @@
 <script lang="ts">
 	import Resume from '$lib/assets/ValentinVignal.pdf';
-	import { browser } from '$app/environment';
+	import { browser } from '$app/env';
 
 	const pdfViewerEnabled = browser && window.navigator.pdfViewerEnabled;
 	const src = pdfViewerEnabled

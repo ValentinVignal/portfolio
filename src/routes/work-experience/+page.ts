@@ -10,7 +10,7 @@ type WorkExperience = {
 	company: Company;
 	description: string;
 	title: string;
-	url?: string;
+	url?: 'arta-finance' | 'prudential-plc' | 'novade-solutions';
 	id: string;
 	start: Date;
 	end?: Date;

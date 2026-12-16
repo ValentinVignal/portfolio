@@ -1,17 +1,17 @@
 <script lang="ts">
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 
-	$: isLocalHost = $page.url.hostname === 'localhost';
+	const isLocalHost = $derived(page.url.hostname === 'localhost');
 
-	$: {
+	$effect(() => {
 		if (!isLocalHost && typeof gtag !== 'undefined') {
 			// cspell: disable-next-line
 			gtag('config', 'G-1SBGVLP63X', {
 				page_title: document.title,
-				page_path: $page.url.pathname
+				page_path: page.url.pathname
 			});
 		}
-	}
+	});
 </script>
 
 <svelte:head>

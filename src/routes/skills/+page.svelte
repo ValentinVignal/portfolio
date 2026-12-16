@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { building } from '$app/environment';
+	import { building } from '$app/env';
 	import { page } from '$app/state';
 	import { getSelectedSkills } from '$lib/data/skills';
 

@@ -1,14 +1,11 @@
 <script lang="ts">
-	import { base } from '$app/paths';
-	import { page } from '$app/stores';
+	import { resolve } from '$app/paths';
+	import { page } from '$app/state';
 	import { Bars3 } from '@steeze-ui/heroicons';
 	import { Icon } from '@steeze-ui/svelte-icon';
 	import DownloadResumeButton from './DownloadResumeButton.svelte';
 
 	const getTitle = (path: string): string => {
-		if (base) {
-			path = path.replace(base, '');
-		}
 		switch (path) {
 			case `/education`:
 				return 'Education';
@@ -37,7 +34,7 @@
 		}
 	};
 
-	$: title = getTitle($page.url.pathname);
+	const title = $derived(getTitle(page.route.id ?? ''));
 </script>
 
 <div class="navbar bg-base-100">
@@ -49,9 +46,9 @@
 	<div class="breadcrumbs">
 		<ul>
 			<li>
-				<a id="main-nav-bar-button" class="btn btn-ghost normal-case text-xl" href="{base}/"
-					>Valentin Vignal</a
-				>
+				<a id="main-nav-bar-button" class="btn btn-ghost normal-case text-xl" href={resolve('/')}>
+					Valentin Vignal
+				</a>
 			</li>
 
 			{#if title}

@@ -1,17 +1,21 @@
 import { goto } from '$app/navigation';
-import { base } from '$app/paths';
+import { building } from '$app/env';
+import { resolve } from '$app/paths';
 import { page } from '$app/state';
+import type { RouteId } from '$app/types';
 import type { SkillId } from '$lib/data/skills';
 
-export const changeUrlPath = (path: string): string => {
-	const url = new URL(page.url);
-	const search = url.search;
-
-	return `${base}${path}${search}`;
+type ReadonlyUrl = {
+	href: string;
+	searchParams: Pick<URLSearchParams, 'getAll'>;
 };
 
-export const changeUrlSkill = (url: URL, skillId: SkillId): URL => {
-	const newUrl = new URL(url);
+export const changeUrlPath = (path: RouteId): string => {
+	return `${resolve(path)}${building ? '' : page.url.search}`;
+};
+
+export const changeUrlSkill = (url: ReadonlyUrl, skillId: SkillId): URL => {
+	const newUrl = new URL(url.href);
 	const selectedSkills = url.searchParams.getAll('skill');
 	if (selectedSkills.includes(skillId)) {
 		newUrl.searchParams.delete('skill', skillId);
@@ -21,6 +25,6 @@ export const changeUrlSkill = (url: URL, skillId: SkillId): URL => {
 	return newUrl;
 };
 
-export const selectSkill = (url: URL, skillId: SkillId): void => {
-	goto(changeUrlSkill(url, skillId), { noScroll: true });
+export const selectSkill = (url: ReadonlyUrl, skillId: SkillId): void => {
+	goto(changeUrlSkill(url, skillId), { reset: false });
 };

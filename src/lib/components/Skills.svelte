@@ -4,7 +4,7 @@
 	import { GTagEvent, gtagEvent } from '$lib/services/gtag';
 	import { changeUrlSkill } from '$lib/services/redirect';
 
-	const { skillIds } = $props<{ skillIds: SkillId[] }>();
+	const { skillIds }: { skillIds: SkillId[] } = $props();
 	const skills = $derived.by(() => skillFromId(skillIds));
 
 	let selectedSkills: string[] = $state([]);

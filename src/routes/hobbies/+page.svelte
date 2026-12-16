@@ -1,7 +1,7 @@
 <script lang="ts">
-	import type { PageData } from '../$types';
+	import type { Music } from './+page';
 
-	export let data: PageData;
+	export let data: { music: Music[] };
 </script>
 
 <div class="collapse collapse-arrow bg-base-200">
@@ -28,8 +28,8 @@
 									class="h-16 w-full object-contain"
 									src="https://favicon.run/favicon?domain=youtube.com&sz=256"
 									alt="Youtube {music.name}"
-								/></a
-							>
+								/>
+							</a>
 						</td>
 						<td>
 							<a href={music.spotify}>
